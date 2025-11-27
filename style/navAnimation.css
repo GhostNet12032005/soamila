@@ -1,0 +1,74 @@
+/*************************************************/
+/************* --- BOUTON BURGER --- *************/
+/*************************************************/
+
+.nav-burger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 5px;
+}
+
+.nav-burger span {
+  display: block;
+  width: 25px;
+  height: 3px;
+  margin: 4px;
+  background: white;
+  border-radius: 2px;
+  transition: 0.3s;
+}
+
+/************************************************************************/
+/*************** --- MENU DÉROULANT POUR MOBILE --- *********************/
+/************************************************************************/
+
+@media (max-width: 768px) {
+  .nav-inner {
+    flex-wrap: wrap;
+  }
+
+  .nav-right {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    text-align: center;
+    background-color: #2e7d32;
+    padding: 10px 0;
+  }
+
+  .nav-right a {
+    padding: 10px 0;
+    display: block;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .nav-burger {
+    display: flex;
+  }
+
+  /* Quand on active le menu */
+  .nav-right.active {
+    display: flex;
+    animation: slideDown 0.4s ease forwards;
+  }
+
+  @keyframes slideDown {
+    from {opacity: 0; transform: translateY(-20px);}
+    to {opacity: 1; transform: translateY(0);}
+  }
+
+  /* Animation du bouton burger en croix */
+  .nav-burger.open span:nth-child(1) {
+    transform: rotate(45deg) translateY(7px);
+  }
+  .nav-burger.open span:nth-child(2) {
+    opacity: 0;
+  }
+  .nav-burger.open span:nth-child(3) {
+    transform: rotate(-45deg) translateY(-7px);
+  }
+}

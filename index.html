@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cooperativa Soamila - Huile d’arachide</title>
+    <link rel="stylesheet" href="style/style.css">
+    <link rel="stylesheet" href="style/navAnimation.css">
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <nav id="main-nav" class="nav">
+      <div class="nav-inner">
+        <div class="nav-left">
+          <div class="logo-circle" aria-hidden="true">S</div>
+
+          <div class="brand">
+            <h1>Coopérative Soamila</h1>
+            <p class="tagline">SOAM <br>Tél: 034 00 000 00 <br>Email: soam@gmail.com</p>
+          </div>
+        </div>
+
+        <!-- BOUTON MENU BURGER -->
+        <button id="nav-toggle" class="nav-burger" aria-label="Ouvrir le menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <div class="nav-right" id="nav-links">
+          <a href="index.html" class="nav-link">Accueil</a>
+          <a href="composante/produitSoam.html" class="nav-link">Nos Produits</a>
+          <a href="composante/contactSoam.php" class="nav-link">Contactez-Nous</a>
+        </div>
+      </div>
+    </nav>
+
+   <!-- SECTION HERO -->
+    <section class="hero">
+      <img src="https://images.unsplash.com/photo-1706656256120-12c9433685b5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080" alt="Ferme d'arachides" class="hero-bg">
+      <div class="hero-content">
+        <h1>SOAM</h1>
+        <p class="subtitle">Bienvenue dans notre coopérative d'huile d'arachide</p>
+        <p class="tagline">Qualité, Tradition et Excellence depuis 2020</p>
+        <a href="#" class="Decouvrire">Nous découvrire</a>
+      </div>
+    </section>
+
+    <!-- SECTION ACTIVITÉS -->
+    <section class="activities">
+      <h2>Nos Dernières Activités</h2>
+      <div class="activity-grid">
+        <!-- Article 1 -->
+        <div class="activity-card" onclick="openDialog(1)">
+          <img src="https://images.unsplash.com/photo-1735546145187-ba6c226664d5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080" alt="Nouvelle Récolte 2024">
+          <h3>Nouvelle Récolte 2024</h3>
+        </div>
+
+        <!-- Article 2 -->
+        <div class="activity-card" onclick="openDialog(2)">
+          <img src="https://images.unsplash.com/photo-1758524054151-46fd7b2ac71c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080" alt="Formation des Coopérateurs">
+          <h3>Formation des Coopérateurs</h3>
+        </div>
+
+        <!-- Article 3 -->
+        <div class="activity-card" onclick="openDialog(3)">
+          <img src="https://images.unsplash.com/photo-1640425441723-762b6fe95fa6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080" alt="Nouveau Process de Production">
+          <h3>Nouveau Process de Production</h3>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIALOGUES (Pop-ups) -->
+    <div id="dialog1" class="dialog">
+      <div class="dialog-content">
+        <span class="close" onclick="closeDialog(1)">&times;</span>
+        <h2>Nouvelle Récolte 2024</h2>
+        <img src="https://images.unsplash.com/photo-1735546145187-ba6c226664d5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080" alt="">
+        <p>
+           𝘈𝘯𝘵𝘢𝘯𝘪𝘯𝘢𝘳𝘦𝘯𝘪𝘯𝘢, 14 𝘕𝘰𝘷𝘢𝘮𝘣𝘳𝘢 2025
+        🌍 𝗙𝗔𝗠𝗣𝗜𝗥𝗢𝗕𝗢𝗥𝗢𝗕𝗢𝗔𝗡𝗔 𝗡𝗬 𝗙𝗔𝗡𝗗𝗥𝗔𝗛𝗔𝗥𝗔𝗛𝗔𝗡𝗔 𝗘𝗧𝗢 𝗠𝗔𝗗𝗔𝗚𝗔𝗦𝗜𝗞𝗔𝗥𝗔 𝗛𝗶𝘀𝘆 𝘁𝘀𝘆 𝗵𝗼 𝗲𝗹𝗮 𝗻𝘆 
+        𝗧𝗮𝗵𝗶𝗿𝗶𝗺-𝗯𝗼𝗹𝗮 𝗻𝗮𝘀𝗶𝗼𝗻𝗮𝗹𝘆 𝗵𝗮𝘁𝗼𝗸𝗮𝗻𝗮 𝗵𝗼 𝗳𝗮𝗺𝗽𝗮𝗻𝗱𝗿𝗼𝘀𝗼𝗮𝗻𝗮 𝗻𝘆 𝗶𝗻𝗱𝗼𝘀𝘁𝗿𝗶𝗮 (𝗙𝗡𝗗𝗜).
+        Nambaran’ny Minisitra Andriniaina RASOARAHONA nandritra ny fanokafana ny 
+        𝗙𝗼𝗿𝘂𝗺 𝗡𝗮𝘁𝗶𝗼𝗻𝗮𝗹 𝗱𝗲𝘀 𝗘𝗻𝘁𝗿𝗲𝗽𝗿𝗲𝗻𝗲𝘂𝗿𝘀 andiany faha-7 fa:<br>
+          • Ny fandraharahana no isan’ireo sehatra mamorona asa betsaka indrindra.<br>
+          • Mandray anjara feno amin’ny fampandrosoana ara-tsosialy sy ara-toekarena.<br>
+          • Hojeren’ny Minisitera faingana ny fanatsarana ny tontolo hiasan’ny mpandraharaha.<br>
+        🤝 Tafiditra ao anatin’ny vanim-potoana hihainoana ireo mpandraharaha sy ny sehatra tsy miankina 
+      izao ny Fanjakana, ary misokatra tanteraka amin’ny fifampiresahana hifampitsinjovana.<br>
+      ➡ Aorian’izany dia hisy ny 𝗙𝗶𝗸𝗮𝗼𝗻𝗮𝗻𝗱𝗼𝗵𝗮𝗺-𝗽𝗶𝗿𝗲𝗻𝗲𝗻𝗮 𝘀𝘆 𝗙𝗶𝗸𝗮𝗼𝗻𝗮𝗻𝗱𝗼𝗵𝗮𝗺-𝗽𝗮𝗿𝗶𝘁𝗿𝗮 hiarahan’ny <br>rafi-panjakana sy 
+      ny sehatra tsy miankina <br>mijery ireo olana ary handrosoana vahaolana maharitra sy mahomby ao anaty 
+      mangarahara tanteraka.
+        </p>
+      </div>
+    </div>
+
+    <div id="dialog2" class="dialog">
+      <div class="dialog-content">
+        <span class="close" onclick="closeDialog(2)">&times;</span>
+        <h2>Formation des Coopérateurs</h2>
+        <img src="https://images.unsplash.com/photo-1758524054151-46fd7b2ac71c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080" alt="">
+        <p>
+          Nos coopérateurs ont bénéficié d'une formation intensive sur les techniques modernes 
+          de culture d'arachides et les bonnes pratiques agricoles. Cette formation a permis d'améliorer 
+          significativement la productivité et la qualité de nos cultures. Nos membres sont maintenant mieux 
+          équipés pour faire face aux défis de l'agriculture moderne.
+        </p>
+      </div>
+    </div>
+
+    <div id="dialog3" class="dialog">
+      <div class="dialog-content">
+        <span class="close" onclick="closeDialog(3)">&times;</span>
+        <h2>Nouveau Process de Production</h2>
+        <img src="https://images.unsplash.com/photo-1640425441723-762b6fe95fa6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080" alt="">
+        <p>La coopérative Soamila a investi dans de nouveaux équipements de production pour améliorer 
+          la qualité de son huile d'arachide. Notre nouveau processus de pressage à froid permet de conserver 
+          toutes les propriétés nutritionnelles des arachides tout en garantissant une huile pure et naturelle.
+        </p>
+      </div>
+    </div>
+
+    <!-- SECTION SUGGESTION -->
+    <section class="suggestions">
+      <h2>Toutes aides sont les bienvenues</h2>
+      <p>Dites-nous vos suggestions ou idées d'amélioration sur notre service</p>
+      <textarea id="suggestion" placeholder="Partagez vos idées et suggestions pour améliorer nos services..."></textarea>
+      <button onclick="sendSuggestion()">Envoyer</button>
+    </section>
+
+    <script>
+      function openDialog(id) {
+        document.getElementById('dialog' + id).style.display = 'flex';
+      }
+
+      function closeDialog(id) {
+        document.getElementById('dialog' + id).style.display = 'none';
+      }
+
+      function sendSuggestion() {
+        const message = document.getElementById('suggestion').value.trim();
+        if (message) {
+          alert("Suggestion envoyée avec succès vers garibaldiyoshito@gmail.com\nObjet: conseil du site\nMessage: " + message);
+          document.getElementById('suggestion').value = "";
+        }
+      }
+
+        // --- MENU BURGER RESPONSIVE --- //
+    const burger = document.getElementById("nav-toggle");
+    const navLinks = document.getElementById("nav-links");
+
+    burger.addEventListener("click", () => {
+      burger.classList.toggle("open");
+      navLinks.classList.toggle("active");
+    });
+
+    </script>
+  </body>
+</html>

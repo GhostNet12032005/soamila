@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../style/style.css">
+    <link rel="stylesheet" href="../style/styleProduit.css">
+    <link rel="stylesheet" href="../style/navAnimation.css">
+
+    <title>produit du Soam</title>
+</head>
+<body>
+        <!-- NAVBAR: Cooperativa Soamila -->
+    <nav id="main-nav" class="nav">
+      <div class="nav-inner">
+        <div class="nav-left">
+          <div class="logo-circle" aria-hidden="true">S</div>
+
+          <div class="brand">
+            <h1>Coopérative Soamila</h1>
+            <p class="tagline">SOAM <br>Tél: 034 00 000 00 <br>Email: soam@gmail.com</p>
+          </div>
+        </div>
+
+        <!-- BOUTON MENU BURGER -->
+        <button id="nav-toggle" class="nav-burger" aria-label="Ouvrir le menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <div class="nav-right" id="nav-links">
+          <a href="../index.html" class="nav-link">Accueil</a>
+          <a href="produitSoam.html" class="nav-link">Nos Produits</a>
+          <a href="contactSoam.php" class="nav-link">Contactez-Nous</a>
+        </div>
+      </div>
+    </nav>
+<section class="products-section">
+    <div class="container">
+      <h1 class="title">Nos Produits</h1>
+      <div id="products-list"></div>
+    </div>
+
+    <div class="advantages">
+      <h2>Pourquoi Choisir SOAM ?</h2>
+      <div class="advantages-grid">
+        <div class="advantage">
+          <div class="emoji">🌱</div>
+          <h3>Production Locale</h3>
+          <p>Soutien direct aux producteurs locaux et développement de l'économie régionale.</p>
+        </div>
+        <div class="advantage">
+          <div class="emoji">⭐</div>
+          <h3>Qualité Garantie</h3>
+          <p>Contrôle qualité rigoureux à chaque étape de la production.</p>
+        </div>
+        <div class="advantage">
+          <div class="emoji">🚚</div>
+          <h3>Livraison Rapide</h3>
+          <p>Livraison gratuite pour les commandes supérieures à 15000 Ar.</p>
+        </div>
+      </div>
+    </div>  
+  </section>
+</body>
+  <script>
+    const products = [
+      {
+        id: 1,
+        name: "Huile d'Arachide Pure",
+        image:
+          "https://images.unsplash.com/photo-1719956797292-21d15f9a14a4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
+        description:
+          "Notre huile d'arachide pure est extraite à froid pour préserver toutes ses qualités nutritionnelles. Riche en vitamines E et en acides gras monoinsaturés, elle est parfaite pour la cuisson et l'assaisonnement. Disponible en bouteilles de 250ml, 500ml et 1L. Prix: 2500 Ar (250ml), 4500 Ar (500ml), 8000 Ar (1L).",
+      },
+      {
+        id: 2,
+        name: "Huile d'Arachide Bio",
+        image:
+          "https://images.unsplash.com/photo-1719956797292-21d15f9a14a4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
+        description:
+          "Certifiée biologique, cette huile est produite à partir d'arachides cultivées sans pesticides ni engrais chimiques. Pressée à froid et filtrée naturellement, elle conserve son goût authentique et ses bienfaits pour la santé. Idéale pour une alimentation saine et équilibrée. Prix: 3000 Ar (250ml), 5500 Ar (500ml), 10000 Ar (1L).",
+      },
+      {
+        id: 3,
+        name: "Huile d'Arachide Artisanale",
+        image:
+          "https://images.unsplash.com/photo-1719956797292-21d15f9a14a4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
+        description:
+          "Produite selon les méthodes traditionnelles transmises de génération en génération, notre huile artisanale offre un goût unique et authentique. Chaque bouteille est préparée avec soin par nos artisans expérimentés. Un produit d'exception pour les connaisseurs. Prix: 3500 Ar (250ml), 6500 Ar (500ml), 12000 Ar (1L).",
+      },
+      {
+        id: 4,
+        name: "Pack Familial",
+        image:
+          "https://images.unsplash.com/photo-1719956797292-21d15f9a14a4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
+        description:
+          "Un assortiment parfait pour toute la famille : 2 bouteilles de 1L d'huile pure, 1 bouteille de 500ml d'huile bio et 1 bouteille de 250ml d'huile artisanale. Économisez 15% par rapport à l'achat individuel. Livraison gratuite incluse dans un emballage éco-responsable. Prix spécial: 25000 Ar (au lieu de 29500 Ar).",
+      },
+    ];
+
+    const productsContainer = document.getElementById("products-list");
+
+    products.forEach((product, index) => {
+      const productDiv = document.createElement("div");
+      productDiv.classList.add("product");
+      if (index % 2 === 1) productDiv.classList.add("reverse");
+
+      productDiv.innerHTML = `
+        <div class="product-image">
+          <img src="${product.image}" alt="${product.name}" />
+        </div>
+        <div class="product-details">
+          <h2>${product.name}</h2>
+          <p>${product.description}</p>
+          <div class="labels">
+            <div class="label">✓ 100% Naturel</div>
+            <div class="label">✓ Pressé à froid</div>
+            <div class="label">✓ Qualité Premium</div>
+          </div>
+        </div>
+      `;
+      productsContainer.appendChild(productDiv);
+    });
+
+      // --- MENU BURGER RESPONSIVE --- //
+    const burger = document.getElementById("nav-toggle");
+    const navLinks = document.getElementById("nav-links");
+
+    burger.addEventListener("click", () => {
+      burger.classList.toggle("open");
+      navLinks.classList.toggle("active");
+    });
+
+  </script>
+</html>

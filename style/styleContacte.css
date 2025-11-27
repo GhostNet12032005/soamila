@@ -1,0 +1,141 @@
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: #f9fff9;
+  margin: 0;
+  padding: 0;
+}
+
+/***************************************************************************************/
+/*************************les animation de la contact***********************************/
+/****************************************************************************************/
+
+header {
+  text-align: center;
+  padding: 20px;
+  color: #2e7d32;
+}
+main.container {
+  margin-top: 3%;
+  margin-bottom: 2%;
+  margin-left:7%;
+  margin-right: auto;
+  display: flex;
+  justify-content: space-between;
+  background: rgb(99, 147, 59);
+  align-items: stretch;
+  padding: 80px;
+  gap: 30px;
+}
+.left, .right {
+  flex: 1;
+  padding: 80px;
+  border-radius: 10px;
+  background: rgb(99, 147, 59);
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+/* --- Boutons principaux --- */
+.action-btn {
+  display: block;
+  width: 100%;
+  margin-bottom: 15px;
+  padding: 15px;
+  background: #2e7d32;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1.1rem;
+  transition: 0.3s;
+}
+.action-btn:hover {
+  background: #1b5e20;
+}
+/* --- Formulaire --- */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+form input, form textarea, form select {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+  opacity: 0;
+  transform: translateX(-40px);
+  animation: slideIn 0.5s forwards;
+}
+form button {
+  background: #2e7d32;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 10px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+form button:hover {
+  background: #1b5e20;
+}
+/* --- Animation d’apparition glissante --- */
+@keyframes slideIn {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+/* --- Cercle électrique "SOAM" --- */
+.electric-circle {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  margin: 50px auto;
+  background: radial-gradient(circle, #2e7d32, #1b5e20);
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 0 20px #00ff99;
+  animation: electricPulse 2s infinite;
+}
+.electric-circle::before {
+  content: "";
+  position: absolute;
+  width: 210px;
+  height: 210px;
+  border: 2px solid #00ff99;
+  border-radius: 50%;
+  animation: electricGlow 1.5s infinite alternate;
+}
+@keyframes electricPulse {
+  0%, 100% { box-shadow: 0 0 20px #00ff99; }
+  50% { box-shadow: 0 0 40px #00ff99, 0 0 60px #00ffaa; }
+}
+@keyframes electricGlow {
+  0% { opacity: 0.5; transform: scale(1); }
+  100% { opacity: 1; transform: scale(1.05); }
+}
+.electric-circle h2 {
+  color: white;
+  font-size: 2rem;
+  font-weight: bold;
+  letter-spacing: 3px;
+  text-shadow: 0 0 10px #00ff99;
+}
+/* --- Bouton retour --- */
+.back-btn {
+  margin-top: 20px;
+  background: #d32f2f;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+.back-btn:hover {
+  background: #b71c1c;
+}

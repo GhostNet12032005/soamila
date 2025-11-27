@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Test Modal Scroll</title>
+  <style>
+    /* reset utile */
+    * { box-sizing: border-box; }
+
+    body { font-family: Arial, sans-serif; margin: 0; padding: 20px; }
+
+    /* fond du modal */
+    .dialog {
+      display: none;               /* visible via JS (flex) */
+      position: fixed;
+      inset: 0;                   /* top:0; right:0; bottom:0; left:0; */
+      background: rgba(0,0,0,0.6);
+      z-index: 9999;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: auto;             /* permet scroller si .dialog-content > vh */
+    }
+
+    /* contenu du modal (scroll interne) */
+    .dialog-content {
+      background: white;
+      border-radius: 12px;
+      width: 90%;
+      max-width: 700px;
+      max-height: calc(100vh - 40px); /* important : hauteur max relative à viewport */
+      overflow: auto;                   /* <-- le scroll doit être ici */
+      padding: 24px;
+      position: relative;
+    }
+
+    .dialog-content img {
+      width: 100%;
+      height: auto;
+      max-height: 320px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+
+    .close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      z-index: 10;
+    }
+
+    /* long paragraphe pour tester */
+    .long { white-space: pre-line; line-height: 1.6; }
+  </style>
+</head>
+<body>
+
+  <button id="open">Ouvrir le popup</button>
+
+  <div id="dialog1" class="dialog">
+    <div class="dialog-content">
+      <div class="close" id="closeBtn">&times;</div>
+      <h2>Titre très long</h2>
+      <img src="https://images.unsplash.com/photo-1706656256120-12c9433685b5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080" alt="">
+      <p class="long">
+        Ceci est un texte très long pour tester le scroll interne du modal.
+        (Répété 10 fois pour forcer le scroll)
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent pulvinar massa ac sem tempus, at luctus arcu scelerisque.
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent pulvinar massa ac sem tempus, at luctus arcu scelerisque.
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent pulvinar massa ac sem tempus, at luctus arcu scelerisque.
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent pulvinar massa ac sem tempus, at luctus arcu scelerisque.
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent pulvinar massa ac sem tempus, at luctus arcu scelerisque.
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent pulvinar massa ac sem tempus, at luctus arcu scelerisque.
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent pulvinar massa ac sem tempus, at luctus arcu scelerisque.
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent pulvinar massa ac sem tempus, at luctus arcu scelerisque.
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent pulvinar massa ac sem tempus, at luctus arcu scelerisque.
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent pulvinar massa ac sem tempus, at luctus arcu scelerisque.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const open = document.getElementById('open');
+    const dialog = document.getElementById('dialog1');
+    const closeBtn = document.getElementById('closeBtn');
+
+    open.addEventListener('click', () => {
+      dialog.style.display = 'flex';
+    });
+    closeBtn.addEventListener('click', () => {
+      dialog.style.display = 'none';
+    });
+    // fermer en cliquant en dehors du contenu
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.style.display = 'none';
+    });
+  </script>
+</body>
+</html>

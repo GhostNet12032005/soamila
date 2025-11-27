@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../style/style.css">
+    <link rel="stylesheet" href="../style/styleContacte.css">
+    <title>Contactez-Nous</title>
+</head>
+<body>
+      <!-- NAVBAR: Cooperativa Soamila -->
+    <nav id="main-nav" class="nav">
+      <div class="nav-inner">
+        <div class="nav-left">
+          <div class="logo-circle" aria-hidden="true">
+            S
+          </div>
+
+          <div class="brand">
+            <h1>Coopérative Soamila</h1>
+            <p class="tagline">SOAM <br>Tél: 034 00 000 00 <br>Email: soam@gmail.com</p>
+          </div>
+          
+        <!--button id="nav-toggle" class="nav-burger" aria-label="Ouvrir le menu">
+          <span></span><span></span><span></span>
+        </!--button-->
+        <div class="nav-right" id="nav-links">
+          <a href="../index.html" class="nav-link" data-page="accueil">Accueil</a>
+          <a href="produitSoam.html" class="nav-link" data-page="produits">Nos Produits</a>
+          <a href="contactSoam.html" class="nav-link" data-page="contact">Contactez-Nous</a>
+        </div>
+      </div>
+    </nav>
+  <header>
+    <h1>Contactez-nous</h1>
+  </header>
+
+  <main class="container">
+    <!-- Colonne gauche : boutons ou formulaires -->
+    <section id="left-section" class="left">
+      <div id="buttons-container">
+        <button id="infoBtn" class="action-btn">Demander plus d'information</button>
+        <button id="orderBtn" class="action-btn">Commander</button>
+      </div>
+    </section>
+
+    <!-- Colonne droite : pub animée -->
+    <section class="right">
+      <div class="ad-container">
+        <div class="ad-text">Huile Soamila 💚 Naturellement Pure</div>
+      </div>
+    </section>
+  </main>
+</body>
+<script>
+// Sélection des éléments
+const left = document.getElementById("left-section");
+const infoBtn = document.getElementById("infoBtn");
+const orderBtn = document.getElementById("orderBtn");
+
+// --- FORMULAIRE "Demander plus d'information"
+infoBtn.addEventListener("click", () => {
+  left.innerHTML = `
+    <h2>Demande d'information</h2>
+    <form id="infoForm">
+      <input type="text" placeholder="Nom" required>
+      <input type="email" placeholder="Email" required>
+      <input type="text" placeholder="Entreprise (facultatif)">
+      <textarea placeholder="Votre question"></textarea>
+      <button type="submit">Envoyer</button>
+    </form>
+  `;
+});
+
+// --- FORMULAIRE "Commander"
+orderBtn.addEventListener("click", () => {
+  left.innerHTML = `
+    <h2>Passer une commande</h2>
+    <form id="orderForm">
+      <input type="text" id="nom" placeholder="Nom" required>
+      <input type="email" id="email" placeholder="Email" required>
+      <select id="product" >
+        <option value="">Choisir un produit</option>
+        <option value="Huile d'Arachide Pure">Huile d'Arachide Pure</option>
+        <option value="Huile Bio">Huile Bio</option>
+        <option value="Huile Artisanale">Huile Artisanale</option>
+        <option value="Pack Familial">Pack Familial</option>
+      </select>
+      <input type="number" id="quantity" placeholder="Quantité" min="1" >
+      <div class="btn-group">
+        <button type="button" id="addBtn">Ajouter le produit</button>
+        <button type="submit">Envoyer</button>
+      </div>
+    </form>
+    <table id="orderTable">
+      <thead>
+        <tr><th>Produit</th><th>Quantité</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  `;
+
+  // --- Logique d’ajout de produits ---
+  const addBtn = document.getElementById("addBtn");
+  const productInput = document.getElementById("product");
+  const quantityInput = document.getElementById("quantity");
+  const tbody = document.querySelector("#orderTable tbody");
+
+  addBtn.addEventListener("click", () => {
+    const product = productInput.value;
+    const quantity = quantityInput.value;
+
+    if (product && quantity > 0) {
+      const row = document.createElement("tr");
+      row.innerHTML = `<td>${product}</td><td>${quantity}</td>`;
+      tbody.appendChild(row);
+
+      // Réinitialiser les champs
+      productInput.value = "";
+      quantityInput.value = "";
+    } else {
+      alert("Veuillez remplir tous les champs !");
+    }
+  });
+});
+
+// --- Animation publicitaire (canvas) ---
+const canvas = document.getElementById("pubCanvas");
+const ctx = canvas.getContext("2d");
+
+let x = 20;
+let speed = 2;
+let direction = 1;
+
+function animate() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = "#2e7d32";
+  ctx.font = "bold 22px Poppins";
+  ctx.fillText("Huile Soamila 💚 Naturellement Pure", x, 150);
+
+  x += speed * direction;
+  if (x > canvas.width - 300 || x < 10) direction *= -1;
+
+  requestAnimationFrame(animate);
+}
+animate();
+
+</script>
+</html>
